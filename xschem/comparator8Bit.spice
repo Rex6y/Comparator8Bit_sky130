@@ -1,0 +1,30 @@
+** sch_path: /home/rexy/project/comparator/xschem/comparator8Bit.sch
+.subckt comparator8Bit GT EQ LT B6 B5 B4 B3 B2 B1 B0 A7 B7 A6 A5 A4 A3 A2 A1 A0 VDD GND
+*.PININFO GT:O EQ:O LT:O B6:I B5:I B4:I B3:I B2:I B1:I B0:I A7:I B7:I A6:I A5:I A4:I A3:I A2:I A1:I A0:I VDD:I GND:I
+x1 B7 NA7 A6 net15 GND GND VDD VDD net1 sky130_fd_sc_hd__a22oi_1
+x2 net15 A6 A5 net16 GND GND VDD VDD net2 sky130_fd_sc_hd__o22ai_1
+x3 net16 A5 A4 net17 GND GND VDD VDD net22 sky130_fd_sc_hd__a22oi_1
+x4 net17 A4 A3 net18 GND GND VDD VDD net3 sky130_fd_sc_hd__o22ai_1
+x5 net18 A3 A2 net19 GND GND VDD VDD net5 sky130_fd_sc_hd__a22oi_1
+x6 net19 A2 A1 net20 GND GND VDD VDD net4 sky130_fd_sc_hd__o22ai_1
+x7 net20 A1 A0 net21 GND GND VDD VDD net6 sky130_fd_sc_hd__a22oi_1
+x8 net21 A0 B7 NA7 GND GND VDD VDD net7 sky130_fd_sc_hd__o22ai_1
+x9 net2 net22 net1 GND GND VDD VDD net8 sky130_fd_sc_hd__o21ai_1
+x10 net2 net3 GND GND VDD VDD net9 sky130_fd_sc_hd__nor2_1
+x11 net6 net4 net5 GND GND VDD VDD net10 sky130_fd_sc_hd__o21ai_1
+x12 net4 net7 GND GND VDD VDD net11 sky130_fd_sc_hd__nor2_1
+x13 net10 net9 net8 GND GND VDD VDD net12 sky130_fd_sc_hd__a21oi_1
+x14 net9 net11 GND GND VDD VDD net13 sky130_fd_sc_hd__nand2_1
+x15 B7 NA7 GND GND VDD VDD net14 sky130_fd_sc_hd__nor2_1
+x16 net12 net14 GND GND VDD VDD GT sky130_fd_sc_hd__nor2_1
+x17 net13 net12 GND GND VDD VDD EQ sky130_fd_sc_hd__nor2b_1
+x18 net12 net14 net13 GND GND VDD VDD LT sky130_fd_sc_hd__o21a_1
+x19 B6 GND GND VDD VDD net15 sky130_fd_sc_hd__inv_1
+x20 B5 GND GND VDD VDD net16 sky130_fd_sc_hd__inv_1
+x21 B4 GND GND VDD VDD net17 sky130_fd_sc_hd__inv_1
+x22 B3 GND GND VDD VDD net18 sky130_fd_sc_hd__inv_1
+x23 B2 GND GND VDD VDD net19 sky130_fd_sc_hd__inv_1
+x24 B1 GND GND VDD VDD net20 sky130_fd_sc_hd__inv_1
+x25 B0 GND GND VDD VDD net21 sky130_fd_sc_hd__inv_1
+x26 A7 GND GND VDD VDD NA7 sky130_fd_sc_hd__inv_1
+.ends

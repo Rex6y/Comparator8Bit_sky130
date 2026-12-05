@@ -1,0 +1,200 @@
+* =============================================================
+* Testbench: 8-bit comparator, <any input> -> EQ delay, combinations sweep
+*            (post-layout)
+* Process  : SkyWater SKY130
+* Why      : OpenSTA shows many inputs within ~50 ps of each other
+*            (B6 0.73, B2 0.71, A7/B1 0.69, ... ns), so after layout a
+*            different input could be the slowest. This file sweeps them.
+* Stimulus : ONE input toggles at a time (0 -> 1 -> 0). EQ only flips
+*            when every other bit pair is equal, so for the toggled
+*            input i the 8-bit counter n sets:
+*              bit j (j != i) : A_j = B_j = bit j of n   (7 equal pairs)
+*              bit i          : value of the partner input (A_i if B_i
+*                               toggles, B_i if A_i toggles)
+*            n = 0..255 covers every such case (256 runs per input).
+* Measure  : toggled input 50% -> EQ 50%, rising and falling edge.
+* Run with : ngspice -b comparator8Bit_tb_sweep.spice > sweep.log 2>&1
+*            cat sweep_summary.txt
+* =============================================================
+
+* ---- Include PDK libs ----------------------------------------
+.lib $PDK_ROOT/$PDK/libs.tech/combined/sky130.lib.spice tt
+
+* ---- Include DUT (Magic-extracted, uses sky130_fd_pr transistors) ----
+.include $PWD/../magic/comparator8Bit.rcx.spice
+
+* ---- Supply ---------------------------------------------------
+Vvdd VDD 0 DC 1.8
+
+* ---- One shared pulse: rises at 0.5 ns, falls at 3 ns (50 ps edges)
+Vtg TG 0 PWL(
++ 0ns     0
++ 0.5ns   0
++ 0.55ns  1.8
++ 3ns     1.8
++ 3.05ns  0
++ 5.5ns   0
++ )
+
+* ---- Inputs ----------------------------------------------------
+* Every input = static level (vs_) + select (vk_) x shared pulse.
+* The control block below changes vs_ and vk_ for each run:
+*   toggled input : vs_ = 0, vk_ = 1  -> follows the pulse
+*   other inputs  : vk_ = 0           -> stay at vs_ (0 or 1.8 V)
+Vs_A0 s_A0 0 DC 0
+Vk_A0 k_A0 0 DC 0
+B_A0 A0 0 V = v(s_A0) + v(k_A0)*v(TG)
+
+Vs_A1 s_A1 0 DC 0
+Vk_A1 k_A1 0 DC 0
+B_A1 A1 0 V = v(s_A1) + v(k_A1)*v(TG)
+
+Vs_A2 s_A2 0 DC 0
+Vk_A2 k_A2 0 DC 0
+B_A2 A2 0 V = v(s_A2) + v(k_A2)*v(TG)
+
+Vs_A3 s_A3 0 DC 0
+Vk_A3 k_A3 0 DC 0
+B_A3 A3 0 V = v(s_A3) + v(k_A3)*v(TG)
+
+Vs_A4 s_A4 0 DC 0
+Vk_A4 k_A4 0 DC 0
+B_A4 A4 0 V = v(s_A4) + v(k_A4)*v(TG)
+
+Vs_A5 s_A5 0 DC 0
+Vk_A5 k_A5 0 DC 0
+B_A5 A5 0 V = v(s_A5) + v(k_A5)*v(TG)
+
+Vs_A6 s_A6 0 DC 0
+Vk_A6 k_A6 0 DC 0
+B_A6 A6 0 V = v(s_A6) + v(k_A6)*v(TG)
+
+Vs_A7 s_A7 0 DC 0
+Vk_A7 k_A7 0 DC 0
+B_A7 A7 0 V = v(s_A7) + v(k_A7)*v(TG)
+
+Vs_B0 s_B0 0 DC 0
+Vk_B0 k_B0 0 DC 0
+B_B0 B0 0 V = v(s_B0) + v(k_B0)*v(TG)
+
+Vs_B1 s_B1 0 DC 0
+Vk_B1 k_B1 0 DC 0
+B_B1 B1 0 V = v(s_B1) + v(k_B1)*v(TG)
+
+Vs_B2 s_B2 0 DC 0
+Vk_B2 k_B2 0 DC 0
+B_B2 B2 0 V = v(s_B2) + v(k_B2)*v(TG)
+
+Vs_B3 s_B3 0 DC 0
+Vk_B3 k_B3 0 DC 0
+B_B3 B3 0 V = v(s_B3) + v(k_B3)*v(TG)
+
+Vs_B4 s_B4 0 DC 0
+Vk_B4 k_B4 0 DC 0
+B_B4 B4 0 V = v(s_B4) + v(k_B4)*v(TG)
+
+Vs_B5 s_B5 0 DC 0
+Vk_B5 k_B5 0 DC 0
+B_B5 B5 0 V = v(s_B5) + v(k_B5)*v(TG)
+
+Vs_B6 s_B6 0 DC 0
+Vk_B6 k_B6 0 DC 0
+B_B6 B6 0 V = v(s_B6) + v(k_B6)*v(TG)
+
+Vs_B7 s_B7 0 DC 0
+Vk_B7 k_B7 0 DC 0
+B_B7 B7 0 V = v(s_B7) + v(k_B7)*v(TG)
+
+* ---- DUT -------------------------------------------------------
+Xdut A7 B7 A5 A4 B4 A3 B3 B2 A0 GT EQ LT B6 A6 A2 A1 B5 B1 B0 VDD 0 comparator8Bit
+
+* ---- Output loads (same as the STA script: 0.01 pF) ------------
+Cload_gt GT 0 0.01pF
+Cload_eq EQ 0 0.01pF
+Cload_lt LT 0 0.01pF
+
+* ---- Sweep -----------------------------------------------------
+.control
+save v(A0) v(A1) v(A2) v(A3) v(A4) v(A5) v(A6) v(A7)
++ v(B0) v(B1) v(B2) v(B3) v(B4) v(B5) v(B6) v(B7) v(GT) v(EQ) v(LT)
+
+* ---- SETTINGS YOU MAY CHANGE ---------------------------------
+* count = patterns per input. 256 = every case, smaller = quick
+*         screening (the patterns are spread out, not just the first few)
+let count = 32
+* To toggle only some inputs, edit the two foreach lines below.
+* Example, only B2:   foreach tl B     and     foreach ti 2
+* (tl = A or B, ti = bit number 0-7)
+* ----------------------------------------------------------------
+
+shell rm -f sweep_results.txt
+echo "input | n | partner(0/1) | tpd_rise(s) tpd_fall(s)" > sweep_results.txt
+echo "input | worst delay over the patterns (s)" > sweep_summary.txt
+
+let worst = 0
+let runs = 0
+
+foreach tl A B
+  foreach ti 0 1 2 3 4 5 6 7
+
+    * deselect every input, then select the toggled one
+    foreach l A B
+      foreach j 0 1 2 3 4 5 6 7
+        alter vk_$l$j dc = 0
+      end
+    end
+    alter vk_$tl$ti dc = 1
+
+    let wk = 0
+    let n = 0
+    let done = 0
+    while done < count
+      * partner value = bit ti of n (the untoggled input of the toggled pair)
+      let pv = floor(n / 2^$ti) % 2
+
+      * statics: A_j = B_j = bit j of n for every pair
+      foreach j 0 1 2 3 4 5 6 7
+        let pj = (floor(n / 2^$j) % 2) * 1.8
+        alter vs_a$j dc = $&pj
+        alter vs_b$j dc = $&pj
+      end
+      * the toggled input itself starts at 0 and follows the pulse
+      alter vs_$tl$ti dc = 0
+
+      tran 2ps 5.5ns
+
+      meas tran tpd_r trig v($tl$ti) val=0.9 rise=1 targ v(eq) val=0.9 cross=1 td=0.4n
+      meas tran tpd_f trig v($tl$ti) val=0.9 fall=1 targ v(eq) val=0.9 cross=1 td=2.9n
+
+      echo "$tl$ti | $&n | $&pv | $&tpd_r $&tpd_f" >> sweep_results.txt
+
+      if tpd_r > wk
+        let wk = tpd_r
+      end
+      if tpd_f > wk
+        let wk = tpd_f
+      end
+
+      * hop to a pattern far from the previous one (visits all 256 over time)
+      let n = (n*149 + 83) % 256
+      let done = done + 1
+      let runs = runs + 1
+    end
+
+    echo "$tl$ti | $&wk" >> sweep_summary.txt
+    echo "$tl$ti worst: $&wk"
+    if wk > worst
+      let worst = wk
+      set worst_in = "$tl$ti"
+    end
+  end
+end
+
+echo "-----------------------------------------"
+echo "runs done      : $&runs"
+echo "worst delay (s): $&worst   (toggled input $worst_in)"
+echo "per-input worst in sweep_summary.txt, every run in sweep_results.txt"
+quit
+.endc
+
+.end

@@ -1,0 +1,73 @@
+* =============================================================
+* Testbench: 8-bit comparator, B6 -> EQ delay (post-layout)
+* Process  : SkyWater SKY130
+* Stimulus : A = 01000000 (only A6 = 1), B = 00000000 except B6 toggles
+*            B6 = 0 : A > B   -> EQ = 0
+*            B6 = 1 : A == B  -> EQ = 1
+*            This is the critical path OpenSTA reported (B6 -> EQ).
+* Measure  : B6 50% -> EQ 50%, for both rising and falling edges
+* =============================================================
+
+* ---- Include PDK libs ----------------------------------------
+.lib $PDK_ROOT/$PDK/libs.tech/combined/sky130.lib.spice tt
+
+* ---- Include DUT (Magic-extracted, uses sky130_fd_pr transistors) ----
+.include $PWD/../magic/comparator8Bit.rcx.spice
+
+* ---- Supply ---------------------------------------------------
+* Ground is node 0
+Vvdd VDD 0 DC 1.8
+
+* ---- Static inputs --------------------------------------------
+* A = 01000000
+Va0 A0 0 DC 0
+Va1 A1 0 DC 0
+Va2 A2 0 DC 0
+Va3 A3 0 DC 0
+Va4 A4 0 DC 0
+Va5 A5 0 DC 0
+Va6 A6 0 DC 1.8
+Va7 A7 0 DC 0
+
+* B = 00000000 (B6 is driven below)
+Vb0 B0 0 DC 0
+Vb1 B1 0 DC 0
+Vb2 B2 0 DC 0
+Vb3 B3 0 DC 0
+Vb4 B4 0 DC 0
+Vb5 B5 0 DC 0
+Vb7 B7 0 DC 0
+
+* ---- B6: rises at 2 ns, falls at 12 ns (50 ps edges) -----------
+Vb6 B6 0 PWL(
++ 0ns     0
++ 2ns     0
++ 2.05ns  1.8
++ 12ns    1.8
++ 12.05ns 0
++ 20ns    0
++ )
+
+* ---- DUT -------------------------------------------------------
+* Node order copied from the .subckt line of comparator8Bit.rcx.spice:
+Xdut A7 B7 A5 A4 B4 A3 B3 B2 A0 GT EQ LT B6 A6 A2 A1 B5 B1 B0 VDD 0 comparator8Bit
+
+* ---- Output loads (same as the STA script: 0.01 pF) ------------
+Cload_gt GT 0 0.01pF
+Cload_eq EQ 0 0.01pF
+Cload_lt LT 0 0.01pF
+
+* ---- Analysis + measurements (control block) ---------------------
+* Run with:  ngspice -b tb_comparator8Bit.spice   (no -r flag needed)
+.control
+tran 1ps 20ns
+write comparator8Bit.raw v(B6) v(GT) v(EQ) v(LT)
+
+* 50% of 1.8 V = 0.9 V
+meas tran tpd_lh trig v(B6) val=0.9 rise=1 targ v(EQ) val=0.9 rise=1
+meas tran tpd_hl trig v(B6) val=0.9 fall=1 targ v(EQ) val=0.9 fall=1
+print tpd_lh tpd_hl
+quit
+.endc
+
+.end
