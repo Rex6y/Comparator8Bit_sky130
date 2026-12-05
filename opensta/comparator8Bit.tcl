@@ -61,9 +61,9 @@ report_wns
 # Estimate power consumption
 report_power
 
-foreach p {A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7} {
-  puts "===== from $p"
-  report_checks -path_delay max -from [get_ports $p] -group_path_count 3 -format end
-}
+#foreach p {A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7} {
+#  puts "===== from $p"
+#  report_checks -path_delay max -from [get_ports $p] -group_path_count 3 -format end
+#}
 
 exit
