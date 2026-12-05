@@ -628,7 +628,7 @@
 /usr/local/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v:145725: warning: Timing checks are not supported and delayed signal "SCE_delayed" will not be driven.
 /usr/local/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v:145726: warning: Timing checks are not supported and delayed signal "CLK_delayed" will not be driven.
 /usr/local/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v:145726: warning: Timing checks are not supported and delayed signal "SCE_delayed" will not be driven.
-VCD info: dumpfile tb_cmp_8b_Adv.vcd opened for output.
+VCD info: dumpfile tb_comparator8Bit.vcd opened for output.
 ============================================
 Checked 65536 vectors
 Output counts: GT=32640  EQ=256  LT=32640  (expected 32640 / 256 / 32640)
@@ -636,4 +636,4 @@ Errors vs SIGNED   reference: 0
 Errors vs UNSIGNED reference: 32768
 --------------------------------------------
 PASS: design is a correct SIGNED comparator
-tb_cmp_8b_Adv.v:73: $finish called at 655360000 (1ps)
+tb_comparator8Bit.v:73: $finish called at 655360000 (1ps)

@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module tb_cmp_8b_Adv;
+module tb_comparator8Bit;
     reg  [7:0] A, B;
     wire GT, EQ, LT;
     integer i, j, checked;
@@ -8,7 +8,7 @@ module tb_cmp_8b_Adv;
     reg sGT, sEQ, sLT;           // signed expected
     reg uGT, uEQ, uLT;           // unsigned expected
 
-    cmp_8b_Adv dut (
+    comparator8Bit dut (
         .GT(GT), .EQ(EQ), .LT(LT),
         .A7(A[7]), .A6(A[6]), .A5(A[5]), .A4(A[4]),
         .A3(A[3]), .A2(A[2]), .A1(A[1]), .A0(A[0]),
@@ -17,8 +17,8 @@ module tb_cmp_8b_Adv;
     );
 
     initial begin
-        $dumpfile("tb_cmp_8b_Adv.vcd");
-        $dumpvars(1, tb_cmp_8b_Adv);
+        $dumpfile("tb_comparator8Bit.vcd");
+        $dumpvars(1, tb_comparator8Bit);
 
         checked = 0; err_s = 0; err_u = 0;
         n_gt = 0; n_eq = 0; n_lt = 0;
