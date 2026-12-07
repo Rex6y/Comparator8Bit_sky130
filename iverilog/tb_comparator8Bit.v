@@ -10,10 +10,7 @@ module tb_comparator8Bit;
 
     comparator8Bit dut (
         .GT(GT), .EQ(EQ), .LT(LT),
-        .A7(A[7]), .A6(A[6]), .A5(A[5]), .A4(A[4]),
-        .A3(A[3]), .A2(A[2]), .A1(A[1]), .A0(A[0]),
-        .B7(B[7]), .B6(B[6]), .B5(B[5]), .B4(B[4]),
-        .B3(B[3]), .B2(B[2]), .B1(B[1]), .B0(B[0])
+        .A(A), .B(B)
     );
 
     initial begin

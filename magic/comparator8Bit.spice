@@ -79,33 +79,33 @@ X6 a_382_297# A2 a_79_21# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.1525 pd=1.305 as=
 X7 VGND a_79_21# X VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.169 ps=1.82 w=0.65 l=0.15
 .ends
 
-.subckt comparator8Bit A7 B7 A5 A4 B4 A3 B3 B2 A0 GT EQ LT B6 A6 A2 A1 B5 B1 B0 VDD
-+ GND
-Xx1 B7 x8/B2 A6 x2/A1 GND GND VDD VDD x1/Y sky130_fd_sc_hd__a22oi_1
-Xx2 x2/A1 A6 A5 x3/A1 GND GND VDD VDD x2/Y sky130_fd_sc_hd__o22ai_1
-Xx3 x3/A1 A5 A4 x4/A1 GND GND VDD VDD x3/Y sky130_fd_sc_hd__a22oi_1
-Xx4 x4/A1 A4 A3 x5/A1 GND GND VDD VDD x4/Y sky130_fd_sc_hd__o22ai_1
-Xx5 x5/A1 A3 A2 x6/A1 GND GND VDD VDD x5/Y sky130_fd_sc_hd__a22oi_1
-Xx6 x6/A1 A2 A1 x7/A1 GND GND VDD VDD x6/Y sky130_fd_sc_hd__o22ai_1
-Xx7 x7/A1 A1 A0 x8/A1 GND GND VDD VDD x7/Y sky130_fd_sc_hd__a22oi_1
-Xx8 x8/A1 A0 B7 x8/B2 GND GND VDD VDD x8/Y sky130_fd_sc_hd__o22ai_1
+.subckt comparator8Bit GT EQ LT VDD GND A[6] B[5] B[6] B[7] A[7] A[5] B[3] B[4] A[4]
++ A[3] B[2] A[2] B[0] A[1] A[0] B[1]
+Xx1 B[7] x8/B2 A[6] x2/A1 GND GND VDD VDD x1/Y sky130_fd_sc_hd__a22oi_1
+Xx2 x2/A1 A[6] A[5] x3/A1 GND GND VDD VDD x2/Y sky130_fd_sc_hd__o22ai_1
+Xx3 x3/A1 A[5] A[4] x4/A1 GND GND VDD VDD x3/Y sky130_fd_sc_hd__a22oi_1
+Xx4 x4/A1 A[4] A[3] x5/A1 GND GND VDD VDD x4/Y sky130_fd_sc_hd__o22ai_1
+Xx5 x5/A1 A[3] A[2] x6/A1 GND GND VDD VDD x5/Y sky130_fd_sc_hd__a22oi_1
+Xx6 x6/A1 A[2] A[1] x7/A1 GND GND VDD VDD x6/Y sky130_fd_sc_hd__o22ai_1
+Xx7 x7/A1 A[1] A[0] x8/A1 GND GND VDD VDD x7/Y sky130_fd_sc_hd__a22oi_1
+Xx8 x8/A1 A[0] B[7] x8/B2 GND GND VDD VDD x8/Y sky130_fd_sc_hd__o22ai_1
 Xx9 x2/Y x3/Y x1/Y GND GND VDD VDD x9/Y sky130_fd_sc_hd__o21ai_1
-Xx20 B5 GND GND VDD VDD x3/A1 sky130_fd_sc_hd__inv_1
+Xx20 B[5] GND GND VDD VDD x3/A1 sky130_fd_sc_hd__inv_1
 Xx10 x2/Y x4/Y GND GND VDD VDD x14/A sky130_fd_sc_hd__nor2_1
-Xx21 B4 GND GND VDD VDD x4/A1 sky130_fd_sc_hd__inv_1
-Xx22 B3 GND GND VDD VDD x5/A1 sky130_fd_sc_hd__inv_1
+Xx21 B[4] GND GND VDD VDD x4/A1 sky130_fd_sc_hd__inv_1
+Xx22 B[3] GND GND VDD VDD x5/A1 sky130_fd_sc_hd__inv_1
 Xx11 x7/Y x6/Y x5/Y GND GND VDD VDD x11/Y sky130_fd_sc_hd__o21ai_1
 Xx12 x6/Y x8/Y GND GND VDD VDD x14/B sky130_fd_sc_hd__nor2_1
-Xx23 B2 GND GND VDD VDD x6/A1 sky130_fd_sc_hd__inv_1
+Xx23 B[2] GND GND VDD VDD x6/A1 sky130_fd_sc_hd__inv_1
 Xx13 x11/Y x14/A x9/Y GND GND VDD VDD x16/A sky130_fd_sc_hd__a21oi_1
-Xx24 B1 GND GND VDD VDD x7/A1 sky130_fd_sc_hd__inv_1
-Xx15 B7 x8/B2 GND GND VDD VDD x16/B sky130_fd_sc_hd__nor2_1
-Xx26 A7 GND GND VDD VDD x8/B2 sky130_fd_sc_hd__inv_1
+Xx24 B[1] GND GND VDD VDD x7/A1 sky130_fd_sc_hd__inv_1
+Xx15 B[7] x8/B2 GND GND VDD VDD x16/B sky130_fd_sc_hd__nor2_1
+Xx26 A[7] GND GND VDD VDD x8/B2 sky130_fd_sc_hd__inv_1
 Xx14 x14/A x14/B GND GND VDD VDD x17/A sky130_fd_sc_hd__nand2_1
-Xx25 B0 GND GND VDD VDD x8/A1 sky130_fd_sc_hd__inv_1
+Xx25 B[0] GND GND VDD VDD x8/A1 sky130_fd_sc_hd__inv_1
 Xx16 x16/A x16/B GND GND VDD VDD GT sky130_fd_sc_hd__nor2_1
 Xx17 x17/A x16/A GND GND VDD VDD EQ sky130_fd_sc_hd__nor2b_1
 Xx18 x16/A x16/B x17/A GND GND VDD VDD LT sky130_fd_sc_hd__o21a_1
-Xx19 B6 GND GND VDD VDD x2/A1 sky130_fd_sc_hd__inv_1
+Xx19 B[6] GND GND VDD VDD x2/A1 sky130_fd_sc_hd__inv_1
 .ends
 

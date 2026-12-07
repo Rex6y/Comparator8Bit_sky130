@@ -10,7 +10,7 @@ read_verilog ../xschem/comparator8Bit.v
 link_design comparator8Bit
 
 # load parasitics (post-layout only)
-# read_spef adder_4bit.spef
+# read_spef 
 
 # for activiry factor
 # read_vcd ../iverilog/adder_4bit.vcd -scope adder_4bit_tb/x1
@@ -28,15 +28,15 @@ create_clock -name clk -period 10.0
 # create_clock -name clk -period 10.0 [get_ports Clk]
 
 # Input constraints
-set_input_delay -max 0.0 -clock clk [get_ports {A* B*}]
-set_input_delay -min 0.0 -clock clk [get_ports {A* B*}]
+set_input_delay -max 0.0 -clock clk [get_ports {A[*] B[*]}]
+set_input_delay -min 0.0 -clock clk [get_ports {A[*] B[*]}]
 
 # Output constraints
 set_output_delay -max 0.2 -clock clk [get_ports {GT EQ LT}]
 set_output_delay -min -0.02 -clock clk [get_ports {GT EQ LT}]
 
 # Driving cell & load
-set_driving_cell -cell sky130_fd_sc_hd__inv_2 -pin Y [get_ports {A* B*}]
+set_driving_cell -cell sky130_fd_sc_hd__inv_2 -pin Y [get_ports {A[*] B[*]}]
 set_load 0.01 [get_ports {GT EQ LT}]
 
 # -----------------------------------------------------------

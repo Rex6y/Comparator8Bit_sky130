@@ -75,38 +75,38 @@ N -460 -920 -460 -860 {lab=NA7}
 N -640 -920 -460 -920 {lab=NA7}
 N -640 -920 -640 810 {lab=NA7}
 N -640 810 -360 810 {lab=NA7}
-N -400 -720 -400 -630 {lab=A6}
-N -400 -720 -360 -720 {lab=A6}
-N -400 -630 -400 -550 {lab=A6}
-N -400 -550 -360 -550 {lab=A6}
-N -400 -510 -400 -420 {lab=A5}
-N -400 -510 -360 -510 {lab=A5}
-N -400 -420 -400 -340 {lab=A5}
-N -400 -340 -360 -340 {lab=A5}
-N -400 -300 -400 -210 {lab=A4}
-N -400 -300 -360 -300 {lab=A4}
-N -400 -210 -400 -130 {lab=A4}
-N -400 -130 -360 -130 {lab=A4}
-N -400 -90 -400 0 {lab=A3}
-N -400 -90 -360 -90 {lab=A3}
-N -400 0 -400 80 {lab=A3}
-N -400 100 -360 100 {lab=A3}
-N -400 80 -400 100 {lab=A3}
-N -400 140 -400 230 {lab=A2}
-N -400 140 -360 140 {lab=A2}
-N -400 230 -400 310 {lab=A2}
-N -400 310 -360 310 {lab=A2}
-N -400 350 -400 440 {lab=A1}
-N -400 350 -360 350 {lab=A1}
-N -400 440 -400 520 {lab=A1}
-N -400 520 -360 520 {lab=A1}
-N -400 560 -400 650 {lab=A0}
-N -400 560 -360 560 {lab=A0}
-N -400 650 -400 730 {lab=A0}
-N -400 730 -360 730 {lab=A0}
-N -580 -800 -360 -800 {lab=B7}
-N -580 -760 -580 770 {lab=B7}
-N -580 770 -360 770 {lab=B7}
+N -400 -720 -400 -630 {lab=A[6]}
+N -400 -720 -360 -720 {lab=A[6]}
+N -400 -630 -400 -550 {lab=A[6]}
+N -400 -550 -360 -550 {lab=A[6]}
+N -400 -510 -400 -420 {lab=A[5]}
+N -400 -510 -360 -510 {lab=A[5]}
+N -400 -420 -400 -340 {lab=A[5]}
+N -400 -340 -360 -340 {lab=A[5]}
+N -400 -300 -400 -210 {lab=A[4]}
+N -400 -300 -360 -300 {lab=A[4]}
+N -400 -210 -400 -130 {lab=A[4]}
+N -400 -130 -360 -130 {lab=A[4]}
+N -400 -90 -400 0 {lab=A[3]}
+N -400 -90 -360 -90 {lab=A[3]}
+N -400 0 -400 80 {lab=A[3]}
+N -400 100 -360 100 {lab=A[3]}
+N -400 80 -400 100 {lab=A[3]}
+N -400 140 -400 230 {lab=A[2]}
+N -400 140 -360 140 {lab=A[2]}
+N -400 230 -400 310 {lab=A[2]}
+N -400 310 -360 310 {lab=A[2]}
+N -400 350 -400 440 {lab=A[1]}
+N -400 350 -360 350 {lab=A[1]}
+N -400 440 -400 520 {lab=A[1]}
+N -400 520 -360 520 {lab=A[1]}
+N -400 560 -400 650 {lab=A[0]}
+N -400 560 -360 560 {lab=A[0]}
+N -400 650 -400 730 {lab=A[0]}
+N -400 730 -360 730 {lab=A[0]}
+N -580 -800 -360 -800 {lab=B[7]}
+N -580 -760 -580 770 {lab=B[7]}
+N -580 770 -360 770 {lab=B[7]}
 N 640 140 650 140 {lab=#net13}
 N -460 -920 700 -920 {lab=NA7}
 N 720 -920 720 -340 {lab=NA7}
@@ -135,7 +135,7 @@ N 820 140 900 140 {lab=#net13}
 N 860 180 900 180 {lab=#net14}
 N 860 100 860 180 {lab=#net14}
 N 860 100 900 100 {lab=#net14}
-N -580 -800 -580 -760 {lab=B7}
+N -580 -800 -580 -760 {lab=B[7]}
 N -200 -320 30 -320 {lab=#net22}
 N 30 -530 30 -320 {lab=#net22}
 N 30 -530 60 -530 {lab=#net22}
@@ -167,34 +167,27 @@ C {sky130_stdcells/inv_1.sym} -500 10 0 0 {name=x22 VGND=GND VNB=GND VPB=VDD VPW
 C {sky130_stdcells/inv_1.sym} -500 230 0 0 {name=x23 VGND=GND VNB=GND VPB=VDD VPWR=VDD prefix=sky130_fd_sc_hd__ }
 C {sky130_stdcells/inv_1.sym} -500 440 0 0 {name=x24 VGND=GND VNB=GND VPB=VDD VPWR=VDD prefix=sky130_fd_sc_hd__ }
 C {sky130_stdcells/inv_1.sym} -500 650 0 0 {name=x25 VGND=GND VNB=GND VPB=VDD VPWR=VDD prefix=sky130_fd_sc_hd__ }
-C {ipin.sym} -540 -630 0 0 {name=p36 lab=B6}
-C {ipin.sym} -540 -420 0 0 {name=p37 lab=B5}
-C {ipin.sym} -540 -210 0 0 {name=p38 lab=B4}
-C {ipin.sym} -540 10 0 0 {name=p39 lab=B3}
-C {ipin.sym} -540 230 0 0 {name=p40 lab=B2}
-C {ipin.sym} -540 440 0 0 {name=p41 lab=B1}
-C {ipin.sym} -540 650 0 0 {name=p42 lab=B0}
 C {sky130_stdcells/inv_1.sym} -500 -860 0 0 {name=x26 VGND=GND VNB=GND VPB=VDD VPWR=VDD prefix=sky130_fd_sc_hd__ }
-C {ipin.sym} -540 -860 0 0 {name=p4 lab=A7}
-C {ipin.sym} -500 -800 3 0 {name=p5 lab=B7
-}
-C {ipin.sym} -400 -630 0 0 {name=p6 lab=A6
-}
-C {ipin.sym} -400 -420 0 0 {name=p7 lab=A5
-}
-C {ipin.sym} -400 -210 0 0 {name=p8 lab=A4
-}
-C {ipin.sym} -400 10 0 0 {name=p9 lab=A3
-
-}
-C {ipin.sym} -400 230 0 0 {name=p10 lab=A2
-}
-C {ipin.sym} -400 440 0 0 {name=p11 lab=A1
-}
-C {ipin.sym} -400 650 0 0 {name=p12 lab=A0
-}
-C {lab_pin.sym} 900 -340 0 0 {name=p13 sig_type=std_logic lab=B7}
-C {lab_pin.sym} -360 -760 0 0 {name=p14 sig_type=std_logic lab=NA7}
-C {lab_pin.sym} -360 -920 1 0 {name=p15 sig_type=std_logic lab=NA7}
-C {ipin.sym} -490 -1150 0 0 {name=p16 lab=VDD}
-C {ipin.sym} -490 -1110 0 0 {name=p17 lab=GND}
+C {ipin.sym} -480 -1050 0 0 {name=p16 lab=VDD}
+C {ipin.sym} -480 -1020 0 0 {name=p17 lab=GND}
+C {ipin.sym} -480 -990 0 0 {name=p18 lab=A[7:0]}
+C {ipin.sym} -480 -960 0 0 {name=p19 lab=B[7:0]}
+C {lab_wire.sym} -540 -860 0 0 {name=p4 sig_type=std_logic lab=A[7]}
+C {lab_wire.sym} -640 -840 0 0 {name=p14 sig_type=std_logic lab=NA7}
+C {lab_wire.sym} -360 -760 0 0 {name=p15 sig_type=std_logic lab=NA7}
+C {lab_wire.sym} -580 -770 0 0 {name=p5 sig_type=std_logic lab=B[7]}
+C {lab_wire.sym} -540 -630 0 0 {name=p20 sig_type=std_logic lab=B[6]}
+C {lab_wire.sym} -400 -630 0 0 {name=p6 sig_type=std_logic lab=A[6]}
+C {lab_wire.sym} -540 -420 0 0 {name=p7 sig_type=std_logic lab=B[5]}
+C {lab_wire.sym} -400 -420 0 0 {name=p21 sig_type=std_logic lab=A[5]}
+C {lab_wire.sym} 900 -340 0 0 {name=p22 sig_type=std_logic lab=B[7]}
+C {lab_wire.sym} -540 -210 0 0 {name=p8 sig_type=std_logic lab=B[4]}
+C {lab_wire.sym} -400 -210 0 0 {name=p9 sig_type=std_logic lab=A[4]}
+C {lab_wire.sym} -540 10 0 0 {name=p10 sig_type=std_logic lab=B[3]}
+C {lab_wire.sym} -400 10 0 0 {name=p11 sig_type=std_logic lab=A[3]}
+C {lab_wire.sym} -540 230 0 0 {name=p12 sig_type=std_logic lab=B[2]}
+C {lab_wire.sym} -400 230 0 0 {name=p13 sig_type=std_logic lab=A[2]}
+C {lab_wire.sym} -540 440 0 0 {name=p23 sig_type=std_logic lab=B[1]}
+C {lab_wire.sym} -400 440 0 0 {name=p24 sig_type=std_logic lab=A[1]}
+C {lab_wire.sym} -540 650 0 0 {name=p25 sig_type=std_logic lab=B[0]}
+C {lab_wire.sym} -400 650 0 0 {name=p26 sig_type=std_logic lab=A[0]}

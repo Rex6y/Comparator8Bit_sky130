@@ -106,7 +106,7 @@ Vk_B7 k_B7 0 DC 0
 B_B7 B7 0 V = v(s_B7) + v(k_B7)*v(TG)
 
 * ---- DUT -------------------------------------------------------
-Xdut A7 B7 A5 A4 B4 A3 B3 B2 A0 GT EQ LT B6 A6 A2 A1 B5 B1 B0 VDD 0 comparator8Bit
+Xdut GT EQ LT VDD 0 A6 B5 B6 B7 A7 A5 B3 B4 A4 A3 B2 A2 B0 A1 A0 B1 comparator8Bit
 
 * ---- Output loads (same as the STA script: 0.01 pF) ------------
 Cload_gt GT 0 0.01pF

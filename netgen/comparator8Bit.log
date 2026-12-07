@@ -271,27 +271,27 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: comparator8Bit                  |Circuit 2: comparator8Bit                  
 -------------------------------------------|-------------------------------------------
-A7                                         |A7                                         
+A[7]                                       |A[7]                                       
 GT                                         |GT                                         
 EQ                                         |EQ                                         
 LT                                         |LT                                         
-B0                                         |B0                                         
-B2                                         |B2                                         
-B3                                         |B3                                         
-B4                                         |B4                                         
-B5                                         |B5                                         
-B1                                         |B1                                         
-B6                                         |B6                                         
+B[0]                                       |B[0]                                       
+B[2]                                       |B[2]                                       
+B[3]                                       |B[3]                                       
+B[4]                                       |B[4]                                       
+B[5]                                       |B[5]                                       
+B[1]                                       |B[1]                                       
+B[6]                                       |B[6]                                       
 GND                                        |GND                                        
 VDD                                        |VDD                                        
-A6                                         |A6                                         
-A4                                         |A4                                         
-A3                                         |A3                                         
-A2                                         |A2                                         
-A1                                         |A1                                         
-A5                                         |A5                                         
-A0                                         |A0                                         
-B7                                         |B7                                         
+A[6]                                       |A[6]                                       
+A[4]                                       |A[4]                                       
+A[3]                                       |A[3]                                       
+A[2]                                       |A[2]                                       
+A[1]                                       |A[1]                                       
+A[5]                                       |A[5]                                       
+A[0]                                       |A[0]                                       
+B[7]                                       |B[7]                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes comparator8Bit and comparator8Bit are equivalent.
@@ -300,8 +300,8 @@ Final result: Circuits match uniquely.
 .
 -----------------------------------------
 Finish comparing spice netlist of comparator8Bit between:
-Circuit 1: /home/rexy/project/comparator_8bit/xschem/comparator8Bit.spice (last modified: 2026-12-05 18:42:50)
-Circuit 2: /home/rexy/project/comparator_8bit/magic/comparator8Bit.spice (last modified: 2026-12-05 19:04:59)
+Circuit 1: /home/rexy/project/comparator_8bit/xschem/comparator8Bit.spice (last modified: 2026-12-07 15:27:00)
+Circuit 2: /home/rexy/project/comparator_8bit/magic/comparator8Bit.spice (last modified: 2026-12-07 15:42:53)
 Final result: Circuits match uniquely!
 Report file: comparator8Bit.log
 -----------------------------------------

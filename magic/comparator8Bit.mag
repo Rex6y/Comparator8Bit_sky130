@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1796472290
+timestamp 1796632958
 << nwell >>
 rect 2331 -230 2652 91
 rect 0 -250 2652 -230
@@ -1367,48 +1367,46 @@ timestamp 1792400971
 transform 1 0 38 0 1 448
 box -38 -48 314 592
 << labels >>
-flabel metal1 376 97 410 131 0 FreeSans 320 0 0 0 A4
-port 7 nsew signal input
-flabel metal2 1262 103 1296 137 0 FreeSans 320 0 0 0 A3
-port 9 nsew signal input
-flabel metal2 1390 103 1424 137 0 FreeSans 320 0 0 0 B3
-port 10 nsew signal input
-flabel metal2 654 -602 688 -568 0 FreeSans 320 0 0 0 B2
-port 12 nsew signal input
-flabel metal1 927 -1182 961 -1148 0 FreeSans 320 0 0 0 A0
-port 15 nsew signal input
 flabel metal1 2486 -62 2652 -34 0 FreeSans 320 0 0 0 GT
 port 17 nsew signal output
 flabel metal1 2412 -607 2648 -579 0 FreeSans 320 0 0 0 EQ
 port 18 nsew signal output
 flabel metal1 2395 -1047 2648 -1019 0 FreeSans 320 0 0 0 LT
 port 19 nsew signal output
-flabel metal1 100 656 158 668 0 FreeSans 320 0 0 0 A7
-port 1 nsew signal input
-flabel metal2 936 668 970 702 0 FreeSans 320 0 0 0 B6
-port 22 nsew signal input
-flabel via1 512 656 570 714 0 FreeSans 320 0 0 0 B7
-port 2 nsew signal input
-flabel metal1 624 668 658 702 0 FreeSans 320 0 0 0 A6
-port 24 nsew signal input
-flabel metal1 390 -615 424 -581 0 FreeSans 320 0 0 0 A2
-port 25 nsew signal input
-flabel metal2 524 668 558 702 0 FreeSans 320 0 0 0 B7
-port 2 nsew signal input
-flabel metal2 1176 -1182 1210 -1148 0 FreeSans 320 0 0 0 A1
-port 29 nsew signal input
-flabel metal2 654 88 688 122 0 FreeSans 320 0 0 0 B4
-port 8 nsew signal input
-flabel metal1 1658 664 1692 698 0 FreeSans 320 0 0 0 B5
-port 30 nsew signal input
-flabel metal2 138 585 1014 613 0 FreeSans 320 0 0 0 A5
-port 5 nsew signal input
-flabel metal2 1372 -1200 1442 -1130 0 FreeSans 320 0 0 0 B1
-port 31 nsew signal input
-flabel metal2 562 -1178 596 -1144 0 FreeSans 320 0 0 0 B0
-port 32 nsew signal input
 rlabel metal2 2556 -894 2652 -748 1 VDD
 port 33 n power input
 rlabel metal2 832 -568 928 -464 1 GND
 port 34 n ground input
+rlabel metal1 16 586 46 614 1 A[6]
+port 36 n signal input
+rlabel metal1 14 524 42 552 1 B[5]
+port 37 n signal input
+rlabel metal1 18 856 42 882 1 B[6]
+port 38 n signal input
+rlabel metal2 2 748 26 776 1 B[7]
+port 39 n signal input
+rlabel metal1 4 672 28 698 1 A[7]
+port 40 n signal input
+rlabel metal1 8 90 38 118 1 A[5]
+port 41 n signal input
+rlabel metal1 16 248 44 276 1 B[3]
+port 42 n signal input
+rlabel metal1 8 -46 36 -18 1 B[4]
+port 43 n signal input
+rlabel metal1 8 -114 34 -88 1 A[4]
+port 44 n signal input
+rlabel metal1 8 -606 36 -580 1 A[3]
+port 45 n signal input
+rlabel metal1 6 -428 34 -402 1 B[2]
+port 46 n signal input
+rlabel metal1 4 -506 32 -478 1 A[2]
+port 47 n signal input
+rlabel metal2 12 -1340 46 -1312 1 B[0]
+port 48 n signal input
+rlabel metal2 12 -1398 46 -1370 1 A[1]
+port 49 n signal input
+rlabel metal1 12 -1180 40 -1152 1 A[0]
+port 50 n signal input
+rlabel metal1 14 -1042 42 -1014 1 B[1]
+port 51 n signal input
 << end >>

@@ -636,4 +636,4 @@ Errors vs SIGNED   reference: 0
 Errors vs UNSIGNED reference: 32768
 --------------------------------------------
 PASS: design is a correct SIGNED comparator
-tb_comparator8Bit.v:73: $finish called at 655360000 (1ps)
+tb_comparator8Bit.v:70: $finish called at 655360000 (1ps)
